@@ -1,0 +1,105 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Club · 会员中心设计预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeefef;color:#19191c;font:14px/1.55 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:24px}header,nav,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:34px}strong{font-size:18px;letter-spacing:-.6px}i{display:inline-grid;place-items:center;width:36px;height:36px;background:#171719;color:white;border-radius:12px;font:24px serif;margin-right:9px}nav{background:#e2e3e4;padding:4px;border-radius:30px;gap:2px}button,input,textarea,select{font:inherit;color:inherit;border:0;border-radius:12px;background:white;padding:11px 15px}button{cursor:pointer;border-radius:30px;font-weight:550}button:hover{filter:brightness(.93)}nav button{background:transparent;padding:9px 21px}nav .on{background:white;box-shadow:0 2px 6px #0001}.dark{background:#18181b;color:white}small,p{color:#717176}small{font-size:12px}h1{font-size:32px;letter-spacing:-1px;margin:4px 0 22px}h2{font-size:19px;margin:0 0 18px}.layout{display:grid;grid-template-columns:300px 1fr;gap:16px}article,.tile{border-radius:25px;background:#ffffffcf;padding:24px;min-width:0}.tile{background:radial-gradient(ellipse at 10% 5%,#eff6b7,transparent 65%),linear-gradient(145deg,#cceb8d,#68c373);position:relative;overflow:hidden}.orange{background:radial-gradient(ellipse at 0 0,#e2d7ee,transparent 65%),linear-gradient(140deg,#ffcea4,#ff863c)}.num{font-size:48px;font-weight:600;letter-spacing:-2px;margin:10px 0}.bar{height:7px;background:#ffffff70;border-radius:7px;overflow:hidden}.bar div{background:#232526;height:100%}aside article{margin-top:14px;padding:12px}.step{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border-radius:16px;background:transparent;padding:13px}.step.on{background:#eaecec}.step span{border-radius:50%;background:white;width:32px;height:32px;display:grid;place-items:center;font-size:12px}.step.on span{background:#18181b;color:white}.step small{display:block;font-weight:400}.fields,.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}input:not([type=radio],[type=checkbox]),textarea,select{width:100%;background:#f1f2f3;margin-top:8px;min-height:46px}input:focus,textarea:focus,select:focus{outline:2px solid #74ae79}em{color:#c54928}.wide{grid-column:1/-1}.choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.choices label{background:#f1f2f3;padding:11px;border-radius:12px;cursor:pointer;flex:auto;text-align:center}.choices label:has(:checked){background:#dcf4d5;box-shadow:inset 0 0 0 1px #65a06a}input{accent-color:black}footer{border-top:1px solid #eee;padding-top:17px;margin-top:24px}.tiles{grid-template-columns:repeat(3,1fr);margin-bottom:16px}.dash{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.row{border-top:1px solid #eee;padding:15px 0}.badge{font-size:12px;padding:5px 10px;background:#ffebd7;border-radius:30px}.avatar{background:#e3defb;border-radius:50%;padding:10px;margin-right:8px}.chart{display:flex;gap:12px;height:190px;align-items:end}.chart div{flex:1;background:#dbdfe3;border-radius:10px;position:relative}.chart div:last-child{background:#88d489}.chart span{position:absolute;top:-24px;text-align:center;width:100%}.chart small{position:absolute;top:100%;width:100%;text-align:center}dialog{border:0;border-radius:24px;padding:30px;max-width:90vw}dialog::backdrop{background:#1116}
+@media(max-width:780px){main{padding:13px}.layout,.dash,.fields{grid-template-columns:1fr}header small,.step div{display:none}header{margin-bottom:20px}nav button{padding:8px 11px}aside article{display:flex;padding:5px;justify-content:space-around}.step{padding:5px;width:auto}article,.tile{padding:17px}.tiles{grid-template-columns:1fr 1fr;gap:9px}.tiles article{grid-column:1/-1}.num{font-size:34px}h1{font-size:26px}.row{font-size:12px}}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+#admin h2{font-size:18px;line-height:26px;margin-bottom:16px}
+.tiles,.dash{gap:16px}
+#sizes .line{display:grid;grid-template-columns:34px 1fr 4ch;gap:12px;min-height:26px;font-size:14px}
+#sizes small,.row small{font-size:inherit}
+#sizes span{text-align:right}
+#sizes .bar div{border-radius:inherit}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 68px 64px;gap:16px;font-size:14px;line-height:20px;padding:14px 0}
+.row b{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+.row .avatar{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;margin:0}
+.row .badge,.row button{text-align:center;padding:5px 0;font-size:13px;line-height:20px}
+.row button{padding:9px 0}
+.row:last-child{padding-bottom:0}
+.dash article:last-child{display:flex;flex-direction:column}
+.dash p{margin:0 0 20px}
+.chart{flex:auto;min-height:175px;margin:6px 0 26px}
+.chart small{left:0;top:calc(100% + 6px);line-height:20px}
+.chart span{left:0}
+@media(max-width:920px){.row{gap:10px;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) 60px 54px;font-size:13px}}
+@media(max-width:780px){.tiles,.dash{gap:12px}.tiles{margin-bottom:12px}.row{padding:12px 0}.chart{height:175px}}
+@media(max-width:470px){.row{grid-template-columns:minmax(0,1fr) 58px 52px;gap:2px 8px}.row b{grid-column:1;grid-row:1;padding-left:40px}.row{position:relative}.row .avatar{position:absolute;left:0;top:50%;transform:translateY(-50%);width:32px;height:32px}.row small{grid-column:1;grid-row:2;padding-left:40px;font-size:12px}.row .badge,.row button{grid-row:1/3;font-size:12px}.row:last-child{padding-bottom:12px}.chart{gap:7px}}
+</style>
+<main><header><strong><i>✳</i>Club</strong><nav><button onclick="view(0)">会员注册</button><button onclick="view(1)">管理后台</button></nav><small>●　设计预览　/　示例数据</small></header>
+<div id="join"><small>MEMBERSHIP　 /　 入会志愿书</small><h1>欢迎加入俱乐部</h1>
+<div class="layout"><aside><div class="tile">必填资料完成度<div class="num" id="percent">0%</div><div class="bar"><div id="fill"></div></div></div><article id="steps"></article></aside>
+<article><form id="form" autocomplete="off" onsubmit="return false"></form><footer><button id="prev" onclick="go(page-1)">← 上一步</button><small id="count"></small><button class="dark" id="next" onclick="go(page+1)">下一步　→</button></footer></article></div></div>
+<div id="admin" hidden><small>WORKSPACE　 /　 会员管理　·　示例数据</small><h1>你好，Andy</h1>
+<div class="tiles"><div class="tile">会员总人数　↗<div class="num">1,286</div>本月新增 86 人</div><div class="tile orange">待审核申请　↗<div class="num" id="pending">28</div>今日收到 4 份申请</div><article><h2>衣服尺码分布</h2><div id="sizes"></div></article></div>
+<div class="dash"><article><h2>最新入会申请</h2><div id="apps"></div></article><article><h2>新增会员趋势</h2><p>近六个月 · 共 365 人</p><div class="chart" id="chart"></div></article></div></div>
+<p>仅供预览 · 请使用虚构资料，所有操作均不会保存或上传。</p></main>
+<dialog id="modal"><h2 id="title"></h2><p id="msg"></p><button onclick="this.parentNode.close()">关闭</button><button class="dark" id="ok">确定</button></dialog>
+<script>
+const schema=[
+["Personal Information / 个人资料",[
+["name","姓名（英文） / Full Name (English)",true],
+["nickname","Nickname / 昵称",false],
+["chinese","姓名（中文） / Full Name (Chinese)",false],
+["ic","IC Number / 身份证号码",true],
+["age","Age / 年龄",false],
+["gender","Gender / 性别",false,"radio",["Male / 男","Female / 女"]],
+["race","Race / 种族",false,"radio",["Chinese / 华裔","Malay / 马来人","Indian / 印裔","Others / 其他"]],
+["job","Occupation / 职业",false],
+["address","Address / 通讯地址",false,"textarea"],
+["phone","Mobile Phone Number / 手提电话号码",true]
+]],
+["Emergency Contact / 紧急联系人",[
+["emergency","Name / 姓名",true],
+["relation","Relationship / 关系",true],
+["contact","Contact Number / 联系电话号码",true]
+]],
+["Club Information / 俱乐部资料",[
+["leader","Senior Leader / 上级负责人",true,"select",["Albert","Loges","Arep","Balak","Ah Meng","Tn. Guna","HQ"]]
+]],
+["T-Shirt Information / 衣服资料",[
+["size","T-Shirt Size / T恤尺寸",true,"radio",["XL","2XL","3XL","4XL"]]
+]],
+["Attachments / 附件",[
+["selfie","Selfie / 半身照片",true,"file",null,"Please upload a recent half-body selfie. / 请上传近期半身自拍照。"],
+["front","IC Front / 身份证正面",true,"file",null,"Please upload a clear copy of the front of your IC. / 请上传清晰的身份证正面副本。"],
+["back","IC Back / 身份证背面",true,"file",null,"Please upload a clear copy of the back of your IC. / 请上传清晰的身份证背面副本。"]
+]],
+["Confirmation / 确认",[
+["confirm","Information Confirmation / 资料确认",true,"checkbox",["I confirm that all information provided is true and accurate / 本人确认以上所提供的资料真实及准确。"]]
+]]
+]
+,$=id=>document.getElementById(id)
+let page=0
+function view(n){$('join').hidden=!!n;$('admin').hidden=!n;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n))}
+function modal(t,m,action){$('title').textContent=t;$('msg').textContent=m;$('ok').onclick=()=>{$('modal').close();action()};$('modal').showModal()}
+function field([k,t,r,type,opts,hint]){
+let a=' name="'+k+'" aria-label="'+t+'" '+(r?'required':'')
+let c='<input placeholder="请输入" '+a+'>'
+if(type==='textarea')c='<textarea '+a+'></textarea>'
+if(type==='select')c='<select '+a+'><option value="">请选择</option>'+opts.map(x=>'<option>'+x+'</option>').join('')+'</select>'
+if(opts&&type!=='select')c='<div class="choices">'+opts.map(x=>'<label><input type="'+type+'" '+a+' value="'+x+'"> '+x+'</label>').join('')+'</div>'
+if(type==='file')c='<p>'+hint+'</p><button type="button" '+a+' onclick="this.dataset.mock=1;this.textContent=\'✓ 已模拟添加图片\';progress()">＋ 模拟添加图片</button>'
+return '<div class="'+(type||k==='phone'?'wide':'')+'">'+t+(r?' <em>*</em>':'')+c+'</div>'
+}
+schema.forEach(([t,fields],i)=>{
+let [en,cn]=t.split(' / ')
+$('steps').innerHTML+='<button class="step" aria-label="'+cn+'" onclick="go('+i+')"><span>0'+(i+1)+'</span><div>'+cn+'<small>'+en+'</small></div></button>'
+$('form').innerHTML+='<section><h2>'+cn+'　<small>'+en+'</small></h2><div class="fields">'+fields.map(field).join('')+'</div></section>'
+})
+function progress(){
+let n=[...document.querySelectorAll('[required]')].filter(el=>el.dataset.mock||(['checkbox','radio'].includes(el.type)?el.checked:el.value.trim())).length
+$('fill').style.width=$('percent').textContent=Math.round(n/12*100)+'%'
+}
+$('form').oninput=progress
+function go(n){
+if(n===6)return modal('注册成功示例','会员编号 DEMO-001 · 未提交任何资料',()=>{view(1);window.scrollTo(0,0)})
+page=n;document.querySelectorAll('section').forEach((s,i)=>s.hidden=i!==n)
+document.querySelectorAll('.step').forEach((s,i)=>s.classList.toggle('on',i===n))
+$('prev').disabled=!n;$('count').textContent='0'+(n+1)+' / 06';$('next').textContent=n===5?'预览注册成功':'下一步　→';window.scrollTo(0,0)
+}
+$('sizes').innerHTML=[426,384,298,178].map((v,i)=>'<div class="line"><small style="width:32px">'+['XL','2XL','3XL','4XL'][i]+'</small><div class="bar" style="flex:1;background:#eee"><div style="width:'+v/5+'%"></div></div><span>'+v+'</span></div>').join('')
+$('chart').innerHTML=[38,51,49,64,77,86].map((v,i)=>'<div style="height:'+v+'%"><span>'+v+'</span><small>'+(i+7)+'月</small></div>').join('')
+const names=['Alex Tan','Mei Lee','Jason Lim','Sara Wong']
+$('apps').innerHTML=names.map((n,i)=>'<div class="line row"><b><span class="avatar">'+n[0]+'</span>'+n+'</b><small>'+['Albert','HQ','Loges','Arep'][i]+'</small><span class="badge">待审核</span><button class="dark" onclick="review(this,'+i+')">查看</button></div>').join('')
+function review(b,i){modal(names[i],'示例申请 · '+['XL','2XL','4XL','3XL'][i]+' · 确定模拟通过审核？',()=>{b.previousSibling.textContent='已通过';b.previousSibling.style.background='#def6da';b.disabled=true;b.textContent='完成';$('pending').textContent--})}
+view(location.hash==='#admin'?1:0);go(0);progress()
+</script></html>
